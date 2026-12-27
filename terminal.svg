@@ -1,0 +1,312 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460" role="img" aria-label="menglin1015 retro CRT neofetch terminal">
+  <defs>
+    <radialGradient id="crtBg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#0a2410" />
+      <stop offset="70%" stop-color="#051408" />
+      <stop offset="100%" stop-color="#020a04" />
+    </radialGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="65%">
+      <stop offset="65%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.55" />
+    </radialGradient>
+
+    <linearGradient id="glassGlare" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#6eff8a" stop-opacity="0.06" />
+      <stop offset="25%" stop-color="#6eff8a" stop-opacity="0.01" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="scanBeam" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#39ff14" stop-opacity="0" />
+      <stop offset="50%" stop-color="#39ff14" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#39ff14" stop-opacity="0" />
+    </linearGradient>
+
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.24" />
+    </pattern>
+
+    <filter id="glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.2" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.1" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+
+    <clipPath id="screenClip">
+      <rect x="24" y="24" width="952" height="412" rx="16" />
+    </clipPath>
+
+    <style>
+      .mono {
+        font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+      }
+      .prompt-user {
+        fill: #4dff6b;
+        font-size: 19px;
+        font-weight: 700;
+      }
+      .prompt-cmd {
+        fill: #c8ffd4;
+        font-size: 19px;
+        font-weight: 500;
+      }
+      .label {
+        fill: #39ff5a;
+        font-size: 17px;
+        font-weight: 700;
+      }
+      .value {
+        fill: #b8ffc6;
+        font-size: 17px;
+        font-weight: 400;
+      }
+      .muted {
+        fill: #2f8f44;
+        font-size: 13px;
+      }
+      .divider {
+        fill: #1f6b30;
+        font-size: 16px;
+      }
+      .cursor {
+        fill: #4dff6b;
+        animation: blink 1.05s steps(1, end) infinite;
+      }
+      .crt-flicker {
+        animation: flicker 6s infinite;
+      }
+      @keyframes blink {
+        0%, 49% { opacity: 1; }
+        50%, 100% { opacity: 0; }
+      }
+      @keyframes flicker {
+        0%, 96%, 100% { opacity: 1; }
+        97% { opacity: 0.96; }
+        98% { opacity: 0.99; }
+        99% { opacity: 0.95; }
+      }
+    </style>
+  </defs>
+
+  <!-- Outer CRT Bezel -->
+  <rect x="6" y="6" width="988" height="448" rx="24" fill="#0b140d" stroke="#1e4226" stroke-width="2" />
+  <rect x="14" y="14" width="972" height="432" rx="20" fill="#060d08" stroke="#142e1a" stroke-width="1.5" />
+
+  <!-- Inner CRT Screen -->
+  <g clip-path="url(#screenClip)" class="crt-flicker">
+    <rect x="24" y="24" width="952" height="412" rx="16" fill="url(#crtBg)" />
+
+    <!-- Subtle top window bar inside CRT -->
+    <g opacity="0.7">
+      <circle cx="54" cy="48" r="5" fill="#236b32" />
+      <circle cx="72" cy="48" r="5" fill="#2e8c41" />
+      <circle cx="90" cy="48" r="5" fill="#39ff5a" />
+      <text x="500" y="53" text-anchor="middle" class="mono muted">menglin1015@github — tty1 — 80x24</text>
+      <line x1="24" y1="64" x2="976" y2="64" stroke="#13381b" stroke-width="1" />
+    </g>
+
+    <!-- Left Panel: Retro Phosphor Pixel Portrait Frame -->
+    <g>
+      <rect x="64" y="88" width="284" height="284" rx="10" fill="#041007" stroke="#1b5427" stroke-width="1.5" />
+      <rect x="72" y="96" width="268" height="268" rx="6" fill="none" stroke="#113619" stroke-width="1" stroke-dasharray="4 4" />
+
+      <!-- 12x12 Phosphor Pixel Art (Retro Terminal Mascot / Coder Visor) -->
+      <g transform="translate(86, 110)" filter="url(#glow)">
+        <!-- Row 0 (top hood/head) -->
+        <rect x="60" y="0" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="80" y="0" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="100" y="0" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="120" y="0" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="140" y="0" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="160" y="0" width="18" height="18" rx="2" fill="#1b6b2b" />
+
+        <!-- Row 1 -->
+        <rect x="40" y="20" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="60" y="20" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="80" y="20" width="18" height="18" rx="2" fill="#39d353" />
+        <rect x="100" y="20" width="18" height="18" rx="2" fill="#39d353" />
+        <rect x="120" y="20" width="18" height="18" rx="2" fill="#39d353" />
+        <rect x="140" y="20" width="18" height="18" rx="2" fill="#39d353" />
+        <rect x="160" y="20" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="180" y="20" width="18" height="18" rx="2" fill="#1b6b2b" />
+
+        <!-- Row 2 -->
+        <rect x="20" y="40" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="40" y="40" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="60" y="40" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="80" y="40" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="100" y="40" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="120" y="40" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="140" y="40" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="160" y="40" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="180" y="40" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="200" y="40" width="18" height="18" rx="2" fill="#1b6b2b" />
+
+        <!-- Row 3 (visor eyes) -->
+        <rect x="20" y="60" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="40" y="60" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="60" y="60" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="80" y="60" width="18" height="18" rx="2" fill="#56ff74" />
+        <rect x="100" y="60" width="18" height="18" rx="2" fill="#a8ffb8" />
+        <rect x="120" y="60" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="140" y="60" width="18" height="18" rx="2" fill="#56ff74" />
+        <rect x="160" y="60" width="18" height="18" rx="2" fill="#a8ffb8" />
+        <rect x="180" y="60" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="200" y="60" width="18" height="18" rx="2" fill="#1b6b2b" />
+
+        <!-- Row 4 (visor lower) -->
+        <rect x="20" y="80" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="40" y="80" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="60" y="80" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="80" y="80" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="100" y="80" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="120" y="80" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="140" y="80" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="160" y="80" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="180" y="80" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="200" y="80" width="18" height="18" rx="2" fill="#1b6b2b" />
+
+        <!-- Row 5 (smile / terminal underscore) -->
+        <rect x="20" y="100" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="40" y="100" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="60" y="100" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="80" y="100" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="100" y="100" width="18" height="18" rx="2" fill="#39d353" />
+        <rect x="120" y="100" width="18" height="18" rx="2" fill="#39d353" />
+        <rect x="140" y="100" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="160" y="100" width="18" height="18" rx="2" fill="#0d2b13" />
+        <rect x="180" y="100" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="200" y="100" width="18" height="18" rx="2" fill="#1b6b2b" />
+
+        <!-- Row 6 (chin) -->
+        <rect x="40" y="120" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="60" y="120" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="80" y="120" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="100" y="120" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="120" y="120" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="140" y="120" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="160" y="120" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="180" y="120" width="18" height="18" rx="2" fill="#1b6b2b" />
+
+        <!-- Row 7 (collar) -->
+        <rect x="60" y="140" width="18" height="18" rx="2" fill="#13451d" />
+        <rect x="80" y="140" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="100" y="140" width="18" height="18" rx="2" fill="#39d353" />
+        <rect x="120" y="140" width="18" height="18" rx="2" fill="#39d353" />
+        <rect x="140" y="140" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="160" y="140" width="18" height="18" rx="2" fill="#13451d" />
+
+        <!-- Row 8 (shoulders) -->
+        <rect x="20" y="160" width="18" height="18" rx="2" fill="#13451d" />
+        <rect x="40" y="160" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="60" y="160" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="80" y="160" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="100" y="160" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="120" y="160" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="140" y="160" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="160" y="160" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="180" y="160" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="200" y="160" width="18" height="18" rx="2" fill="#13451d" />
+
+        <!-- Row 9 (torso) -->
+        <rect x="0" y="180" width="18" height="18" rx="2" fill="#13451d" />
+        <rect x="20" y="180" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="40" y="180" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="60" y="180" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="80" y="180" width="18" height="18" rx="2" fill="#39d353" />
+        <rect x="100" y="180" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="120" y="180" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="140" y="180" width="18" height="18" rx="2" fill="#39d353" />
+        <rect x="160" y="180" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="180" y="180" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="200" y="180" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="220" y="180" width="18" height="18" rx="2" fill="#13451d" />
+
+        <!-- Row 10 (base) -->
+        <rect x="0" y="200" width="18" height="18" rx="2" fill="#0d3014" />
+        <rect x="20" y="200" width="18" height="18" rx="2" fill="#13451d" />
+        <rect x="40" y="200" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="60" y="200" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="80" y="200" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="100" y="200" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="120" y="200" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="140" y="200" width="18" height="18" rx="2" fill="#299c40" />
+        <rect x="160" y="200" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="180" y="200" width="18" height="18" rx="2" fill="#1b6b2b" />
+        <rect x="200" y="200" width="18" height="18" rx="2" fill="#13451d" />
+        <rect x="220" y="200" width="18" height="18" rx="2" fill="#0d3014" />
+      </g>
+
+      <text x="206" y="397" text-anchor="middle" class="mono muted">[ CRT-P39 · PHOSPHOR ]</text>
+    </g>
+
+    <!-- Right Panel: Neofetch System Info -->
+    <g filter="url(#softGlow)">
+      <!-- Command prompt -->
+      <text x="392" y="110" class="mono">
+        <tspan class="prompt-user">menglin1015@github</tspan><tspan class="prompt-cmd">:~$ neofetch</tspan>
+      </text>
+
+      <!-- Divider -->
+      <text x="392" y="135" class="mono divider">─────────────────────────────────────────────</text>
+
+      <!-- Spec Rows -->
+      <text x="392" y="168" class="mono label">Name</text>
+      <text x="530" y="168" class="mono value">menglin1015</text>
+
+      <text x="392" y="198" class="mono label">Focus</text>
+      <text x="530" y="198" class="mono value">LLM Agents · Vision · AI Systems</text>
+
+      <text x="392" y="228" class="mono label">Languages</text>
+      <text x="530" y="228" class="mono value">Python, TypeScript, Shell</text>
+
+      <text x="392" y="258" class="mono label">Environment</text>
+      <text x="530" y="258" class="mono value">Linux / Windows · VS Code</text>
+
+      <text x="392" y="288" class="mono label">Projects</text>
+      <text x="530" y="288" class="mono value">Private (Building in stealth)</text>
+
+      <text x="392" y="318" class="mono label">Status</text>
+      <text x="530" y="318" class="mono value">Active · Shipping quietly</text>
+
+      <!-- Neofetch Terminal Color Blocks -->
+      <g transform="translate(392, 342)">
+        <rect x="0"   y="0" width="38" height="20" rx="2" fill="#0f2e17" />
+        <rect x="44"  y="0" width="38" height="20" rx="2" fill="#184d25" />
+        <rect x="88"  y="0" width="38" height="20" rx="2" fill="#227335" />
+        <rect x="132" y="0" width="38" height="20" rx="2" fill="#2ea043" />
+        <rect x="176" y="0" width="38" height="20" rx="2" fill="#39d353" />
+        <rect x="220" y="0" width="38" height="20" rx="2" fill="#56f06e" />
+        <rect x="264" y="0" width="38" height="20" rx="2" fill="#8aff9c" />
+        <rect x="308" y="0" width="38" height="20" rx="2" fill="#d2ffda" />
+      </g>
+
+      <!-- Bottom Prompt with Blinking Cursor -->
+      <text x="392" y="397" class="mono">
+        <tspan class="prompt-user">menglin1015@github</tspan><tspan class="prompt-cmd">:~$ </tspan>
+      </text>
+      <rect x="652" y="381" width="11" height="20" rx="1" class="cursor" />
+    </g>
+
+    <!-- Animated CRT Scan Beam -->
+    <rect x="24" y="-80" width="952" height="90" fill="url(#scanBeam)">
+      <animate attributeName="y" from="-90" to="450" dur="7s" repeatCount="indefinite" />
+    </rect>
+
+    <!-- CRT Scanlines & Glass Overlays -->
+    <rect x="24" y="24" width="952" height="412" fill="url(#scanlines)" />
+    <rect x="24" y="24" width="952" height="412" fill="url(#glassGlare)" />
+    <rect x="24" y="24" width="952" height="412" fill="url(#vignette)" />
+  </g>
+</svg>
